@@ -991,16 +991,282 @@ Overall, this project provides practical knowledge of <strong>parallel processin
 
 <hr>
 
-<h2>AUTHOR</h2>
 
-<p align="center">
-<strong>S. YUVASRI</strong><br>
-BACHELOR OF COMPUTER APPLICATIONS (BCA)<br>
-KAMARAJ COLLEGE, THOOTHUKUDI, TAMIL NADU
-</p>
+# MiniSparkRDD – A Simplified Apache Spark RDD Framework in Python
 
-<hr>
+## Overview
 
-<p align="center">
-<strong>MAPREDUCE  COMPLETED SUCCESSFULLY</strong>
-</p>
+MiniSparkRDD is a lightweight implementation of Apache Spark's **Resilient Distributed Dataset (RDD)** programming model developed entirely in Python. The project demonstrates how Spark performs **lazy evaluation**, constructs a **Directed Acyclic Graph (DAG)** of transformations, and executes computations only when an **action** is invoked.
+
+Rather than relying on Apache Spark itself, this project recreates its core concepts for educational purposes, enabling learners to understand the internal workflow of distributed data processing.
+
+The project uses an Amazon product dataset to demonstrate common RDD transformations such as `filter()`, `map()`, and actions such as `collect()` and `count()`.
+
+---
+
+## Features
+
+- Custom RDD implementation
+- Lazy evaluation
+- Directed Acyclic Graph (DAG) generation
+- RDD transformations
+  - `filter()`
+  - `map()`
+  - `flatMap()`
+- RDD actions
+  - `collect()`
+  - `count()`
+- CSV dataset loader
+- Execution engine
+- Simple query optimizer
+- Modular project architecture
+- Amazon product dataset example
+
+---
+
+## Objectives
+
+- Understand the fundamentals of Apache Spark RDD.
+- Implement Spark-like transformations from scratch.
+- Demonstrate lazy evaluation.
+- Build an execution DAG.
+- Execute transformations only when an action is called.
+- Process CSV datasets using a custom RDD framework.
+- Understand the workflow of distributed data processing.
+
+---
+
+## Project Structure
+
+```text
+MiniSparkRDD/
+│
+├── main.py
+├── README.md
+│
+├── Data/
+│   └── amazon.csv
+│
+└── src/
+    ├── __init__.py
+    ├── dag.py
+    ├── executor.py
+    ├── loader.py
+    ├── node.py
+    ├── optimizer.py
+    ├── parser.py
+    ├── rdd.py
+    └── utils.py
+```
+
+---
+
+## Module Description
+
+| Module | Description |
+|---------|-------------|
+| `main.py` | Builds and executes the RDD pipeline |
+| `loader.py` | Loads CSV datasets into memory |
+| `rdd.py` | Implements the RDD class and its transformations |
+| `dag.py` | Creates and manages the execution DAG |
+| `node.py` | Represents each transformation as a DAG node |
+| `executor.py` | Executes the DAG transformations |
+| `optimizer.py` | Performs simple query optimization |
+| `parser.py` | Cleans and parses dataset values |
+| `utils.py` | Displays formatted output |
+
+---
+
+## Workflow
+
+```text
+Amazon CSV Dataset
+        │
+        ▼
+CSV Loader
+        │
+        ▼
+Create RDD
+        │
+        ▼
+filter()
+        │
+        ▼
+filter()
+        │
+        ▼
+map()
+        │
+        ▼
+Lazy Evaluation
+        │
+        ▼
+Build Execution DAG
+        │
+        ▼
+Optimizer
+        │
+        ▼
+Executor
+        │
+        ▼
+collect()
+        │
+        ▼
+Final Output
+```
+
+---
+
+## RDD Pipeline Example
+
+```python
+amazon_rdd \
+    .filter(lambda x: "Electronics" in x["category"]) \
+    .filter(lambda x: float(x["rating"]) > 4) \
+    .map(lambda x: x["product_name"]) \
+    .collect()
+```
+
+---
+
+## Example Execution
+
+```text
+Before Execution
+
+Execution DAG
+
+↓ FILTER
+↓ FILTER
+↓ MAP
+
+Optimizer Running...
+
+Final Result
+
+Echo Smart Speaker
+Fire TV Streaming Stick
+Wireless Bluetooth Headphones
+Gaming Laptop Pro
+Fitness Smart Watch
+Mechanical Keyboard
+Wireless Mouse
+Tablet Device
+```
+
+---
+
+## Technology Stack
+
+- Python 3.11
+- CSV Module
+- Object-Oriented Programming (OOP)
+- Functional Programming
+- Custom DAG Implementation
+- Custom RDD Engine
+- Visual Studio Code
+- Git
+- GitHub
+
+---
+
+## Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/your-username/MiniSparkRDD.git
+```
+
+### Navigate to the Project Directory
+
+```bash
+cd MiniSparkRDD
+```
+
+### Run the Application
+
+```bash
+python main.py
+```
+
+---
+
+## Sample Output
+
+```text
+Before Execution
+
+Execution DAG
+
+↓ FILTER
+↓ FILTER
+↓ MAP
+
+Optimizer Running...
+
+Final Result
+
+Echo Smart Speaker
+Fire TV Streaming Stick
+Wireless Bluetooth Headphones
+Gaming Laptop Pro
+Fitness Smart Watch
+Mechanical Keyboard
+Wireless Mouse
+Tablet Device
+```
+
+---
+
+## Key Concepts Demonstrated
+
+- Resilient Distributed Dataset (RDD)
+- Lazy Evaluation
+- Directed Acyclic Graph (DAG)
+- Functional Transformations
+- Actions
+- Query Optimization
+- Execution Engine
+- Data Processing Pipeline
+
+---
+
+## Future Enhancements
+
+- `reduce()`
+- `reduceByKey()`
+- `groupBy()`
+- `groupByKey()`
+- `distinct()`
+- `union()`
+- `sortBy()`
+- `cache()` and `persist()`
+- Parallel execution using Python multiprocessing
+- DAG visualization using Graphviz
+- Support for larger datasets
+- Spark SQL-style operations
+
+---
+
+## Learning Outcomes
+
+- Understand the architecture of Apache Spark.
+- Learn the RDD programming model.
+- Implement lazy evaluation from scratch.
+- Build and execute a Directed Acyclic Graph (DAG).
+- Develop modular Python applications.
+- Gain practical knowledge of distributed data processing.
+- Understand how Spark transformations and actions are executed internally.
+
+---
+
+## Author
+
+**S. Yuvasri**  
+Bachelor of Computer Applications (BCA)  
+Kamaraj College, Thoothukudi, Tamil Nadu
+
+---
+
